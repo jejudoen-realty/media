@@ -1,0 +1,1124 @@
+12.18
+
+<!-- ================================================================
+     제주도엔 공인중개사 메인 코드 (아임웹 코드 위젯용) — 2026.11.29 수정
+     (12.18 : 표선리 카드 영상을 드론 영상(380-3 → 높이 떠올랐다가 → 표선해수욕장·바다)으로 교체
+              GitHub 에 같은 이름 pyoseon_card.mp4 로 덮어쓴 뒤, 주소 끝 ?v=1218 덕분에 예전 영상이 남아 있지 않고 바로 새 영상이 나옴
+              ✏️ 다음에 영상을 또 바꾸면 ?v= 뒤 숫자만 날짜로 바꾸기)
+     (12.17-2 : 표선리 카드 앞면을 4칸으로 — 위치 지도 → 구글 어스 항공 영상(15초 반복) → 위치 약도 → 분할도
+              ✏️ 약도 사진 : 아임웹에 '표선리_약도.png'를 올린 뒤 JD_PHOTO_URL 의 '표선리_약도.png' 옆 '' 안에 주소 넣기 (비어 있으면 그 칸은 자동으로 빠짐)
+              ✏️ 영상 : GitHub media 저장소에 pyoseon_card.mp4 를 올리면 바로 나옴 (표선리 묶음의 wide 목록에서 고침)
+              12.17-3 : 표선 영상은 표선해수욕장 앞을 천천히 좌우로 오가는 15초 영상 · 2번 돌고 첫 장면에서 멈춤 (JD_CARD_LOOPS 에서 횟수 고침)
+              영상 칸은 'Google Earth' 출처 글씨가 잘리지 않도록 오른쪽을 조금 더 보이게 맞춤)
+     (12.17 : 첫 화면에 구글 어스 항공 영상(위미항 일대를 한 바퀴 도는 30초 영상) 추가
+              → 처음 들어오면 영상이 한 바퀴(30초) 돈 뒤, 기존 사진 슬라이드 5장이 첫 장부터 계속 이어짐
+              ✏️ 영상 주소 : 아래 <video class="jd-hero-video"> 의 data-src="" 안에 MP4 주소 넣기 (비어 있으면 지금처럼 사진 슬라이드)
+              ✏️ 첫 장면 사진 : 같은 줄 poster="" 안에 wimi_hero_poster.jpg 주소 넣기
+              PC(가로 1025px 이상) = 가로 영상 wimi_hero.mp4 · 휴대폰 세로 화면 = 세로 영상 wimi_hero_mobile.mp4(data-src-mobile) · 태블릿 등 그 사이 = 사진 슬라이드
+              (영상 주소 : GitHub 'jejudoen-realty/media' 저장소에 올린 파일 → https://jejudoen-realty.github.io/media/파일이름.mp4)
+              ⚠️ 영상 오른쪽 아래 'Google Earth' 출처 글씨는 구글 이용 조건상 가리거나 지우면 안 됨)
+     (12.09 : 표선리 매물 삭제 → 위미리 리조트 부지 홍보 중심으로 변경
+              '위미 주변 해안 호텔·리조트' 지도 추가 (중문 신라·롯데 / JW 메리어트 / 소노캄 / 해비치 / 휘닉스 / 제2공항 예정지)
+              ✏️ 지도에 찍히는 곳은 맨 아래 script 의 'JD_SPOTS' 에서 고침 (ll: [위도, 경도])
+              위미 매물은 번지가 드러나지 않게 '대략 위치' 원으로만 표시
+              '다른 매물'이 하나도 없으면 그 칸과 메뉴는 자동으로 숨김)
+     (12.09-2 : 위미리 가격 표시 삭제 — price 를 비워 두면 가격 줄이 화면에서 사라짐
+              로드뷰를 위미리 2943-2번지 앞에서 2947번지(위미항) 쪽을 보는 위치로 변경)
+     (12.09-3 : 첫 화면을 '시네마틱 슬라이드'로 — 사진 3장이 천천히 확대·이동하며 겹쳐 바뀜 (드론 영상 느낌)
+              ✏️ 사진 바꾸기 : 아래 <section class="jd-hero"> 안 jd-kb 3줄의 url(...) 주소만 교체 (1920px 이상 사진 권장)
+              ✏️ 속도 : CSS 의 '35s' (= 사진 5장 × 7초) 숫자를 모두 같이 바꾸면 됨)
+     (12.09-4 : 첫 화면 사진 4장으로 — '위미항과 한라산' 추가 (2번째)
+              → 12.09 고화질(1920px) 사진 주소로 교체 완료 · 매물 사진 목록의 '위미항과 한라산'도 같이 교체)
+     (12.16-10 : 표선리 지도 사진 위 '매물 02' 표시 삭제)
+     (12.16-9 : 표선리 주택지 제목 위 빨간 꼬리표 삭제)
+     (12.16-8 : '다른 매물' → '표선리 주택지' (메뉴도) · 위미와 구분되는 배경색·굵은 구분선 · '사진 · 상세 정보 더보기' 버튼 크게)
+     (12.16-7 : 표선리 사진 설명 2장을 '샤갈의 마을 토지'로 변경 · 새 사진 3장(분할도·인스타 01·02) 주소 입력 완료)
+     (12.16-6 : 표선리 '지도에서 보기' 버튼이 표선리 380-3 을 바로 가리키도록 변경)
+     (12.16-5 : 표선리 소개글 1번에 '온화한 기후 · 휴양주택지' 항목 추가 (7가지로))
+     (12.16-4 : 표선리 카드를 크게 — 위치 지도와 분할도를 나란히 배치 (✏️ 사진은 표선리 묶음의 wide 에서 고침) · 6번 문구 변경 · 도로 줄 삭제)
+     (12.16-3 : 표선리 '샤갈의 마을' 분할도 주소 입력 · 가격 평당 170만 원만 표시 · 소개글 6가지로 교체)
+     (12.16-2 : 표선리 토지 다시 추가 — 아래 '다른 매물' 칸에 카드로 나옴 (메뉴 '표선 토지')
+               분할도 사진 자리 추가 : 아임웹에 '표선리_분할도.png'를 올린 뒤 JD_PHOTO_URL 의 '' 안에 주소 넣기
+               ✏️ 위쪽에 위미처럼 크게 보이게 하려면 표선리 묶음에 featured: true 한 줄만 추가)
+     (12.16 : '투자 안내' 칸 추가 (영상 아래) — 매매가·합작(JV)·외국인 취득·투자이민 안내 · 메뉴에 추가
+               추천 용도에 '고급 별장' 추가(호텔 다음) · 정보 표에 자연녹지지역 · 용적률 100% 추가
+               번지는 계속 '문의 시 안내' · '개발 장애 전혀 없음' 같은 단정 문구는 뺌)
+     (12.13-2 : 지도 옆 호텔 목록·지도 말풍선에 각 호텔 공식 홈페이지 바로가기 버튼 추가 (새 창으로 열림))
+     (12.13 : 위미리 유튜브 쇼츠 영상 칸 추가 (대표 매물 아래) · 첫 화면 버튼에 '영상으로 보기' 추가)
+     (12.12 : 아임웹 화면 축소(zoom 85%) 때도 첫 화면 사진이 좌우 끝까지 차게 보정)
+     (12.11 : 맨 위 메뉴에 언어 전환 버튼 추가 · 12.13 번체 추가 → KO · EN · 简体 · 繁體 (영어 /en · 간체 /chinese · 번체 /tw))
+     (12.10-2 : 대표 지도 위 '매물 01' 표시 삭제 · 소개글 핵심 글자 크게·굵게 강조 (강조할 글자는 매물의 hl 목록에서 고침))
+     (12.10 : 대표 매물 지도 사진(매물 01)을 크게 — 사진 칸을 글 칸보다 넓게(약 65%) · 사진 2장 자리 추가('위미리 들녘과 한라산', '위미항 보트 계류장'))
+     (12.09-8 : 첫 화면을 좌우 화면 끝까지 꽉 차게(아임웹 가운데 틀 밖으로) · 높이는 가로 비율에 맞춰 너무 길지 않게 · 위쪽 흰 여백 없이 맨 위부터 시작)
+     (12.09-7 : 첫 화면을 화면 전체 높이로 꽉 차게 · 맨 위 메뉴 줄을 사진 위에 떠 있는 반투명 둥근 바로 변경 (스크롤해도 위에 고정))
+     (12.09-6 : 첫 화면 사진 5장으로 — 카페 '서연의 집' 사진 추가 (5번째) · 속도는 그대로 1장당 7초)
+     (12.09-5 : 위미리 소개글 5번(K-컬처·호텔 수요) 추가 → 기존 5번은 6번으로 / 대표 매물 아래 한 줄을 '매매 및 투자 상담'으로 변경)
+     (12.01-6 : 첫 화면 배경에 바다 노을 사진 넣음 (✏️ 사진 바꾸려면 아래 .jd-hero 의 url(...) 주소만 교체)
+                → 이제 아임웹 페이지의 다른 섹션은 모두 지우고 이 코드 위젯 하나만 남기면 됨)
+     (12.01-5 : 첫 화면에 제2공항 리포트 글(성산·표선·남원 변화) 추가 · 위미리 소개글을 5가지 항목으로 교체)
+     (12.01-4 : 위미리 소개글을 주신 글로 교체 · 대표 매물 아래 '그 외 매물 상담' 한 줄 추가)
+     (12.01-3 : 대표 매물 2개(위미리 위 · 표선리 아래)를 사진·글이 좌우로 번갈아 놓이는 큰 배치로 변경
+                대표사진 = 위치 지도 / 앞에는 소개글, '매물 자세히 보기'를 누르면 사진 여러 장·용도지역 등 상세
+                앞으로 올리는 다른 매물은 그 아래 '다른 매물' 카드로 나옴 (featured: true 인 매물만 큰 배치))
+     (12.01-2 : 표선리 현장 사진 3장 주소 입력 / 더보기 창 큰 사진은 잘리지 않고 전체가 보이게 (설명 띠가 있는 사진도 다 보임))
+     (12.01 : 표선리 설명 3줄 입력 · 현장 사진 3장 자리 추가 (아임웹에 올린 뒤 주소만 넣으면 보임))
+     (11.30 : 표선리 용도 입력 — 자연녹지지역 · 건폐율 20% · 최고 4층)
+     (11.29-8 : 위미리 대표 지도를 빨간 핀이 있는 지도로 교체)
+     (11.29-7 : 번지 지운 표선리 지도 주소 입력 → 표선리 카드도 지도가 대표사진)
+     (11.29-6 : 표선리 번지 표시도 삭제 — 지도 사진도 번지 글씨를 지운 새 파일로 교체(아임웹에 다시 올려야 함)
+     (11.29-5 : 위미리 번지 표시 삭제 — 자세한 번지는 문의 시 안내 / 지도 버튼은 위미리 마을로 검색)
+     (11.29-4 : 대표 지도 2장 주소 입력 — 위미리 · 표선리 / 이제 두 카드 모두 지도가 대표사진)
+     (11.29-3 : 위미리 사진 6장(위미항 3장 · 해안 3장) 아임웹 주소로 넣음 / 주소가 빈 사진은 자동으로 건너뜀
+                카드 대표사진은 '대표지도'가 올라오면 그걸로, 그 전에는 주소가 있는 첫 사진으로 보임)
+     (11.29-2 : 가격 조정 / 위미리 사진 10장(대표 = 위미 지도) · 표선리는 위치 지도 1장
+                사진 아래 설명 글 표시 / 사진 주소는 'JD_PHOTO_URL' 한 곳에만 넣으면 됨)
+     (11.29 : 위미리 · 표선리 주소 입력 → 지도 버튼도 그 번지로 열림)
+     (11.28 : 첫 초안)
+     ⚠️ 이 파일을 컴퓨터에 꼭 저장해 두세요!
+
+     구성 (손으로 그리신 1번 종이 기준)
+       ① 머리 : 로고(제주도엔) | 토지 · 상가 · 주택·펜션 · 호텔 · 제2공항 리포트 | 상담문의 전화
+       ② 매물소개 : 종류별 버튼 → 매물 카드(대표사진 1장 · 제목 · 가격 · #태그)  ← 2번 캡처처럼
+                   카드를 누르면 '더보기' 창 : 사진 여러 장 · 매물 정보 · 설명 · 가격 · 전화/문자 버튼
+       ③ 제2공항 리포트 : 간략 소개
+       ④ 맨 아래 : 중개사무소 정보 (법에서 꼭 쓰라는 항목)
+
+     ✏️ 매물을 올리거나 고칠 때는 아래 'JD_LISTINGS' 부분만 고치면 됩니다 (맨 아래 script 안)
+        - 사진 : 아임웹에 사진을 올린 뒤 사진 주소(https://cdn.imweb.me/...)를 'JD_PHOTO_URL' 의 파일 이름 옆에 넣기
+                 photos 목록의 첫 번째 사진 = 카드에 보이는 대표사진
+        - 사진이 없으면 '사진 준비 중' 칸이 대신 보임
+     ================================================================ -->
+
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+/* 아임웹 기본 상단·하단 숨기기 (기능은 그대로) */
+#doz_header_wrap, #doz_header { height: 0 !important; min-height: 0 !important; overflow: hidden !important; padding: 0 !important; margin: 0 !important; border: 0 !important; }
+#doz_footer, #doz_footer_wrap, .doz_footer { display: none !important; }
+/* 12.04 휴대폰에서 스크롤하면 아임웹 모바일 상단(≡ · 장바구니 · 검색)이 튀어나오던 것 숨김 */
+#inline_header_mobile, #mobile_carousel_menu, #mobile_carousel_nav, .new_org_header { display: none !important; }
+
+.jd, .jd * { box-sizing: border-box; margin: 0; padding: 0; }
+.jd { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; color: #1d2733; line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; background: #fff; }
+.jd a { text-decoration: none !important; color: inherit; }
+.jd ul { list-style: none !important; }
+.jd li::marker { content: ""; }
+.jd h1, .jd h2, .jd h3, .jd p { font-family: inherit !important; letter-spacing: inherit; text-transform: none; }
+.jd button { font-family: inherit; cursor: pointer; border: 0; background: none; }
+.jd-wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+/* ① 머리 */
+.jd-hd { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 60; width: calc(100% - 48px); max-width: 1440px; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: 12px; box-shadow: 0 6px 24px rgba(10, 24, 38, .16); }
+.jd-hd > .jd-wrap { max-width: none; padding: 0 28px; }
+.jd-hd-in { display: flex; align-items: center; gap: 28px; min-height: 64px; }
+.jd section { scroll-margin-top: 104px; }
+.jd-logo { display: flex; flex-direction: column; line-height: 1.15; flex-shrink: 0; }
+.jd-logo-en { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #0f7c8c; text-transform: uppercase; }
+.jd-logo-ko { font-size: 22px; font-weight: 800; color: #17324d; letter-spacing: -.02em; }
+.jd-nav { display: flex; gap: 4px; flex: 1 1 auto; flex-wrap: wrap; }
+.jd-nav a { font-size: 16px; font-weight: 700; color: #3a4654; padding: 8px 14px; border-radius: 8px; transition: background .2s, color .2s; }
+.jd-nav a:hover { background: #eef4f8; color: #17324d; }
+.jd-nav a.is-report { color: #0f7c8c; }
+.jd-call { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; background: #17324d; color: #fff !important; font-weight: 800; font-size: 15px; padding: 10px 16px; border-radius: 10px; }
+.jd-call small { font-size: 12px; font-weight: 600; opacity: .8; }
+.jd-ico { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+
+/* 첫 화면 */
+.jd-hero { position: relative; overflow: hidden; background: #17324d; width: 100vw; max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); height: min(100vh, 58vw); min-height: 560px; display: flex; align-items: flex-end; padding: 110px 0 56px; }
+html, body { overflow-x: hidden; }
+.jd-hero > .jd-wrap { position: relative; z-index: 3; width: 100%; padding: 0 40px; }
+@media (max-width: 768px) { .jd-hero > .jd-wrap { padding: 0 20px; } }
+/* 12.09-3 시네마틱 슬라이드 (사진 3장 · 1장당 7초 · 천천히 확대/이동하며 겹쳐 바뀜) */
+.jd-kb { position: absolute; inset: -2%; z-index: 0; background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0; filter: saturate(1.12) contrast(1.06); will-change: transform, opacity; animation: 35s linear infinite both; }
+.jd-kb.k1 { animation-name: jdKb1; animation-delay: -1s; }
+.jd-kb.k2 { animation-name: jdKb4; animation-delay: 6s; transform-origin: 40% 38%; }
+.jd-kb.k3 { animation-name: jdKb2; animation-delay: 13s; }
+.jd-kb.k4 { animation-name: jdKb3; animation-delay: 20s; }
+.jd-kb.k5 { animation-name: jdKb1; animation-delay: 27s; transform-origin: 60% 40%; }
+@keyframes jdKb1 { 0% { opacity: 0; transform: scale(1.04) translate(0, 0); } 4% { opacity: 1; } 20% { opacity: 1; } 25% { opacity: 0; transform: scale(1.2) translate(-2.5%, -1.5%); } 100% { opacity: 0; transform: scale(1.2) translate(-2.5%, -1.5%); } }
+@keyframes jdKb4 { 0% { opacity: 0; transform: scale(1.03); } 4% { opacity: 1; } 20% { opacity: 1; } 25% { opacity: 0; transform: scale(1.22); } 100% { opacity: 0; transform: scale(1.22); } }
+@keyframes jdKb2 { 0% { opacity: 0; transform: scale(1.18) translate(3%, 0); } 4% { opacity: 1; } 20% { opacity: 1; } 25% { opacity: 0; transform: scale(1.04) translate(-2%, 0); } 100% { opacity: 0; transform: scale(1.04) translate(-2%, 0); } }
+@keyframes jdKb3 { 0% { opacity: 0; transform: scale(1.06) translate(0, 2%); } 4% { opacity: 1; } 20% { opacity: 1; } 25% { opacity: 0; transform: scale(1.2) translate(1.5%, -2%); } 100% { opacity: 0; transform: scale(1.2) translate(1.5%, -2%); } }
+/* 12.17 구글 어스 항공 영상 — 재생이 시작되면 사진 슬라이드와 사진 설명 글씨를 숨김 */
+.jd .jd-hero-video { position: absolute; inset: 0; z-index: 0; display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: center 80%; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.jd-hero.has-video .jd-hero-video { opacity: 1; }
+.jd-hero.has-video .jd-kb-cap { display: none; }
+/* 영상이 도는 동안 사진 슬라이드를 멈춰 두었다가, 영상이 끝나면 첫 사진부터 다시 시작 */
+.jd-hero.kb-off .jd-kb, .jd-hero.kb-off .jd-kb-cap { animation: none; opacity: 0; }
+/* 휴대폰 세로 영상 : 영상 아래쪽 'Google Earth' 출처 글씨가 제목에 가리지 않도록 영상이 도는 동안 제목을 조금 위로 */
+@media (max-width: 768px) { .jd-hero { transition: padding-bottom .8s ease; } .jd-hero.has-video { padding-bottom: 20svh; } }
+.jd-hero-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(10, 24, 38, .28) 0%, rgba(10, 24, 38, 0) 30%, rgba(10, 24, 38, 0) 45%, rgba(10, 24, 38, .68) 100%), radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .28) 100%); }
+.jd-kb-cap { position: absolute; right: 22px; bottom: 18px; z-index: 2; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: rgba(255, 255, 255, .78); opacity: 0; animation: 35s linear infinite both jdCap; }
+.jd-kb-cap.k1 { animation-delay: -1s; } .jd-kb-cap.k2 { animation-delay: 6s; } .jd-kb-cap.k3 { animation-delay: 13s; } .jd-kb-cap.k4 { animation-delay: 20s; } .jd-kb-cap.k5 { animation-delay: 27s; }
+@keyframes jdCap { 0%, 2% { opacity: 0; } 6%, 18% { opacity: 1; } 23%, 100% { opacity: 0; } }
+.jd-hero .jd-hero-tag, .jd-hero .jd-hero-title, .jd-hero .jd-hero-sub { animation: jdUp 1.2s ease-out both; }
+.jd-hero .jd-hero-title { animation-delay: .25s; } .jd-hero .jd-hero-sub { animation-delay: .5s; }
+@keyframes jdUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .jd-kb, .jd-kb-cap, .jd-hero .jd-hero-tag, .jd-hero .jd-hero-title, .jd-hero .jd-hero-sub { animation: none; }
+  .jd-kb.k1, .jd-kb-cap.k1 { opacity: 1; }
+}
+.jd-hero-tag { display: inline-block; font-size: 13px; font-weight: 800; color: #17324d; background: rgba(255, 255, 255, .88); padding: 6px 12px; border-radius: 999px; }
+.jd .jd-hero-title { margin-top: 14px; font-size: 40px; font-weight: 800; line-height: 1.3; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); letter-spacing: -.03em; }
+.jd .jd-hero-sub { margin-top: 10px; font-size: 17px; color: rgba(255, 255, 255, .9); }
+.jd-intro { background: #f6f4ef; padding: 36px 0 40px; }
+.jd-hero-report { max-width: 860px; background: #fff; border-left: 4px solid #d8432f; border-radius: 0 10px 10px 0; padding: 16px 20px; box-shadow: 0 4px 14px rgba(23, 50, 77, .06); }
+.jd .jd-hero-report-k { font-size: 13px; font-weight: 800; color: #d8432f; }
+.jd .jd-hero-report-t { margin-top: 4px; font-size: 16px; line-height: 1.75; color: #333d48; }
+.jd .jd-hero-report-t strong { color: #17324d; font-weight: 800; }
+.jd-hero-cats { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.jd-hero-cats a { font-size: 15px; font-weight: 700; color: #17324d; background: #fff; border: 1px solid #d3dbe4; padding: 9px 18px; border-radius: 999px; }
+.jd-hero-cats a:hover { border-color: #17324d; }
+
+/* ②-1 대표 매물 (사진·글 좌우 번갈아) */
+.jd-feat { background: #f8f4ef; padding: 64px 0 24px; }
+.jd-feat-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr); gap: 48px; align-items: center; margin-bottom: 64px; }
+.jd-feat-row.is-rev { grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); }
+.jd-feat-row.is-rev .jd-feat-img { order: -1; }
+.jd .jd-feat-eyebrow { font-size: 14px; font-weight: 700; color: #55616f; }
+.jd .jd-feat-title { margin-top: 6px; font-size: 32px; font-weight: 800; line-height: 1.35; color: #1d2733; letter-spacing: -.02em; }
+.jd .jd-feat-title em { font-style: normal; color: #d8432f; }
+.jd .jd-feat-price { margin-top: 10px; font-size: 22px; font-weight: 800; color: #0a6fb8; }
+.jd .jd-feat-lead { margin-top: 14px; font-size: 16px; line-height: 1.75; color: #333d48; white-space: pre-line; }
+/* 12.10 소개글 강조 글자 */
+.jd .jd-hl { font-size: 1.16em; font-weight: 800; color: #17324d; background: linear-gradient(transparent 60%, rgba(216, 67, 47, .2) 60%); padding: 0 1px; }
+.jd .jd-feat-btn { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #1d2733; background: #dfe3e3; padding: 13px 20px; border-radius: 8px; transition: background .2s; }
+.jd .jd-feat-btn:hover { background: #cfd5d5; }
+.jd .jd-feat-img { position: relative; display: block; width: 100%; padding: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(23, 50, 77, .14); background: #17324d; }
+.jd-feat-img img { display: block; width: 100% !important; aspect-ratio: 3 / 2; height: auto !important; object-fit: cover; }
+
+.jd .jd-feat-more { margin-top: -24px; padding: 20px 22px; text-align: center; font-size: 17px; font-weight: 700; color: #1d2733; background: #fff; border-radius: 10px; }
+.jd .jd-feat-more a { color: #d8432f !important; font-weight: 800; white-space: nowrap; }
+/* ② 매물소개 */
+.jd-sec { padding: 56px 0; }
+.jd-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.jd .jd-sec-title { font-size: 28px; font-weight: 800; color: #17324d; letter-spacing: -.02em; }
+.jd .jd-sec-sub { margin-top: 4px; font-size: 15px; color: #6b7684; }
+.jd-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+.jd-tab { font-size: 15px; font-weight: 700; color: #55616f; background: #f1f4f7; padding: 9px 18px; border-radius: 999px; }
+.jd-tab.is-on { background: #17324d; color: #fff; }
+.jd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.jd-card { display: flex; flex-direction: column; text-align: left; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(23, 50, 77, .08); transition: transform .2s, box-shadow .2s; width: 100%; }
+.jd-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(23, 50, 77, .14); }
+.jd-card-img { position: relative; width: 100%; padding-top: 130%; background: #e8edf2; overflow: hidden; }
+.jd-card-img img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+.jd-cat { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 800; color: #fff; background: rgba(23, 50, 77, .88); padding: 4px 10px; border-radius: 6px; }
+.jd-no { position: absolute; top: 14px; left: 14px; z-index: 2; font-size: 17px; font-weight: 800; letter-spacing: .02em; color: #fff; background: #d9532c; padding: 7px 14px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.25); line-height: 1.2; }
+.jd-card-img .jd-no { font-size: 13px; padding: 4px 10px; top: 12px; left: 12px; }
+.jd-card-img .jd-no + .jd-cat, .jd-wide-img .jd-no + .jd-cat { left: auto; right: 12px; }
+.jd-wide-img .jd-no { font-size: 14px; padding: 5px 12px; top: 12px; left: 12px; }
+@media (max-width: 640px) { .jd-no { font-size: 15px; padding: 6px 12px; top: 10px; left: 10px; } }
+.jd-noimg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #8a96a3; font-size: 14px; font-weight: 600; }
+.jd-card-body { padding: 16px 16px 18px; }
+.jd .jd-card-title { font-size: 17px; font-weight: 700; line-height: 1.45; color: #1d2733; white-space: pre-line; }
+.jd .jd-card-price { margin-top: 8px; font-size: 24px; font-weight: 800; color: #0a6fb8; letter-spacing: -.01em; }
+.jd .jd-card-tag { margin-top: 12px; font-size: 14px; color: #55616f; }
+.jd .jd-card-more { margin-top: 12px; font-size: 14px; font-weight: 700; color: #0f7c8c; }
+.jd-card-wide { grid-column: 1 / -1; }
+/* 12.16-8 표선리 주택지 칸 : 위미와 구분되도록 배경색 + 위쪽 굵은 구분선 · 매물 종류 버튼 숨김 */
+#jd-list { background: #fbf6ee; border-top: 6px solid #17324d; border-bottom: 1px solid #e6dccd; }
+.jd .jd-card-wide { background: #fff; }
+#jd-list .jd-tabs { display: none; }
+.jd .jd-list-eyebrow { display: inline-block; margin-bottom: 8px; font-size: 13px; font-weight: 800; color: #fff; background: #d8432f; padding: 5px 12px; border-radius: 999px; }
+.jd .jd-card-wide .jd-card-more { display: inline-flex; align-items: center; font-size: 18px; font-weight: 800; color: #fff; background: #17324d; padding: 12px 24px; border-radius: 10px; }
+.jd .jd-card-wide:hover .jd-card-more { background: #0f7c8c; }
+.jd-card-wide:hover { transform: none; }
+.jd-wide-imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #fff; }
+.jd-wide-img { position: relative; aspect-ratio: 4 / 3; background: #e8edf2; overflow: hidden; }
+.jd-wide-img img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+.jd-wide-img.is-plan { background: #fff; }
+.jd-wide-img.is-plan img { object-fit: contain; }
+/* 12.17-2 표선리 카드 : 항공 영상 칸 · 약도 칸 */
+.jd .jd-wide-img video { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: 65% 50%; pointer-events: none; }
+.jd-wide-img.is-video { background: #17324d; }
+.jd-wide-img.is-map2 { background: linear-gradient(180deg, #d7ecf2, #bcdde8); }
+.jd-wide-cap { position: absolute; left: 12px; bottom: 12px; z-index: 2; font-size: 13px; font-weight: 800; color: #fff; background: rgba(23, 50, 77, .82); padding: 5px 11px; border-radius: 6px; }
+.jd-card-wide .jd-card-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding: 18px 22px 20px; }
+.jd-card-wide .jd-card-title { font-size: 20px; flex: 1 1 100%; }
+.jd .jd-card-wide .jd-card-price, .jd .jd-card-wide .jd-card-tag, .jd .jd-card-wide .jd-card-more { margin-top: 0; }
+.jd .jd-card-wide .jd-card-more { margin-left: auto; }
+@media (max-width: 768px) { .jd .jd-card-wide .jd-card-more { margin: 8px 0 0; width: 100%; justify-content: center; font-size: 17px; } .jd-wide-imgs { grid-template-columns: 1fr; } .jd-card-wide .jd-card-title { font-size: 17px; } }
+.jd-empty { grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #f7f9fb; border: 1px dashed #cfd8e2; border-radius: 14px; color: #6b7684; font-size: 15px; }
+.jd-empty a { color: #0a6fb8 !important; font-weight: 800; }
+
+/* 더보기 창 */
+.jd-modal { position: fixed; inset: 0; z-index: 9990; display: none; background: rgba(12, 22, 33, .62); padding: 24px; overflow-y: auto; }
+.jd-modal.is-open { display: block; }
+.jd-box { max-width: 920px; margin: 0 auto; background: #fff; border-radius: 18px; overflow: hidden; }
+.jd-box-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #e6e9ee; }
+.jd .jd-box-cat { font-size: 13px; font-weight: 800; color: #0f7c8c; }
+.jd-x { font-size: 15px; font-weight: 700; color: #55616f; padding: 6px 4px; }
+.jd-gal-main { position: relative; width: 100%; padding-top: 62%; background: #17324d; }
+.jd-gal-main img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: contain; }
+.jd .jd-cap { padding: 8px 20px 0; font-size: 13px; color: #6b7684; }
+.jd-thumbs { display: flex; gap: 8px; padding: 10px 20px 0; overflow-x: auto; }
+.jd-thumb { flex: 0 0 88px; height: 64px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; padding: 0; }
+.jd-thumb.is-on { border-color: #0a6fb8; }
+.jd-thumb img { width: 100% !important; height: 100% !important; object-fit: cover; display: block; }
+.jd-box-body { padding: 20px 20px 24px; }
+.jd .jd-box-title { font-size: 24px; font-weight: 800; color: #17324d; line-height: 1.4; letter-spacing: -.02em; }
+.jd .jd-box-price { margin-top: 6px; font-size: 30px; font-weight: 800; color: #0a6fb8; }
+.jd-info { margin-top: 18px; width: 100%; border-collapse: collapse; font-size: 15px; }
+.jd-info th, .jd-info td { border-top: 1px solid #e6e9ee; padding: 10px 8px; text-align: left; vertical-align: top; }
+.jd-info td { white-space: pre-line; }
+.jd-info th { width: 120px; color: #6b7684; font-weight: 600; background: #f7f9fb; }
+.jd-info tr:last-child th, .jd-info tr:last-child td { border-bottom: 1px solid #e6e9ee; }
+.jd .jd-desc { margin-top: 18px; font-size: 16px; color: #333d48; white-space: pre-line; }
+.jd-box-btns { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+.jd-box-btns a { flex: 1 1 160px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 800; padding: 14px 10px; border-radius: 12px; }
+.jd-btn-call { background: #17324d; color: #fff !important; }
+.jd-btn-sms { background: #0f7c8c; color: #fff !important; }
+.jd-btn-map { background: #fff; color: #17324d !important; border: 1.5px solid #17324d; }
+.jd-btn-rv { background: #fff; color: #0f7c8c !important; border: 1.5px solid #0f7c8c; }
+.jd .jd-feat-rv { margin-top: 24px; margin-left: 8px; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #0f7c8c; background: #fff; border: 1.5px solid #0f7c8c; padding: 11.5px 18px; border-radius: 8px; text-decoration: none; }
+.jd .jd-feat-rv:hover { background: #eef7f8; }
+@media (max-width: 640px) { .jd .jd-feat-rv { margin-left: 0; } }
+
+/* 12.16 투자 안내 */
+.jd-inv { background: #fff; }
+.jd-inv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.jd-inv-box { background: #f6f8fa; border-radius: 14px; padding: 22px 24px; }
+.jd-inv-box.is-key { background: #17324d; color: #fff; }
+.jd .jd-inv-k { font-size: 13px; font-weight: 800; color: #0f7c8c; letter-spacing: .02em; }
+.jd .jd-inv-box.is-key .jd-inv-k { color: #9fd3db; }
+.jd .jd-inv-v { margin-top: 4px; font-size: 26px; font-weight: 800; line-height: 1.3; }
+.jd .jd-inv-d { margin-top: 6px; font-size: 15px; line-height: 1.7; color: #55616f; }
+.jd .jd-inv-box.is-key .jd-inv-d { color: #c8d4df; }
+.jd-inv-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.jd .jd-inv-list li { position: relative; padding-left: 14px; font-size: 15px; line-height: 1.7; color: #333d48; }
+.jd .jd-inv-list li::before { content: ""; position: absolute; left: 0; top: .75em; width: 5px; height: 5px; border-radius: 50%; background: #d8432f; }
+.jd .jd-inv-list b { color: #17324d; }
+.jd .jd-inv-note { margin-top: 14px; font-size: 12px; color: #8a96a3; }
+@media (max-width: 768px) { .jd-inv-grid { grid-template-columns: 1fr; } .jd .jd-inv-v { font-size: 22px; } }
+
+/* ③ 제2공항 리포트 */
+.jd-report { background: #f3f7f9; }
+.jd-rp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.jd-rp { background: #fff; border-radius: 14px; padding: 20px; }
+.jd .jd-rp-k { font-size: 13px; font-weight: 800; color: #0f7c8c; }
+.jd .jd-rp-v { margin-top: 4px; font-size: 18px; font-weight: 800; color: #17324d; line-height: 1.4; }
+.jd .jd-rp-d { margin-top: 6px; font-size: 14px; color: #55616f; }
+.jd .jd-rp-note { margin-top: 16px; font-size: 13px; color: #6b7684; }
+
+/* ②-1b 위미리 영상 (12.13 유튜브 쇼츠) — 영상 바꾸려면 아래 iframe 주소의 영상 ID(8Hk4YZRYrTk)만 교체 */
+.jd-video { background: #fff; }
+.jd-video-in { display: flex; gap: 56px; align-items: center; justify-content: center; }
+.jd-video-frame { flex: 0 0 340px; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 12px 32px rgba(23, 50, 77, .18); }
+.jd-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.jd-video-text { max-width: 440px; }
+.jd .jd-video-btn { margin-top: 22px; display: inline-flex; align-items: center; gap: 8px; background: #ff0033; color: #fff !important; font-size: 16px; font-weight: 800; padding: 13px 22px; border-radius: 10px; }
+@media (max-width: 768px) {
+  .jd-video-in { flex-direction: column; gap: 22px; text-align: center; }
+  .jd-video-frame { flex: none; width: min(320px, 82vw); }
+}
+
+/* ②-2 위미 주변 해안 호텔·리조트 지도 (12.09) */
+.jd-near { background: #fff; }
+.jd .jd-near-en { margin-top: 2px; font-size: 13px; color: #8a96a3; }
+.jd-near-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.jd-map { position: relative; z-index: 0; isolation: isolate; height: 540px; border-radius: 14px; overflow: hidden; background: #dfe9ef; box-shadow: 0 4px 18px rgba(23, 50, 77, .10); }
+.jd-map img { max-width: none !important; max-height: none !important; }
+.jd-map-fail { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; font-size: 15px; color: #55616f; }
+.jd .leaflet-popup-content { margin: 12px 16px !important; font-size: 14px; line-height: 1.5; }
+.jd .leaflet-popup-content b { display: block; font-size: 15px; color: #17324d; }
+.jd .leaflet-popup-content i { display: block; font-style: normal; font-size: 12px; color: #8a96a3; }
+.jd .leaflet-popup-content span { display: block; margin-top: 4px; color: #55616f; }
+.jd-pin { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #17324d; color: #fff; font-size: 14px; font-weight: 800; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, .3); }
+.jd-pin.is-site { width: 38px; height: 38px; font-size: 18px; background: #d8432f; }
+.jd-pin.is-air { background: #6b7684; font-size: 15px; }
+.jd .leaflet-tooltip.jd-tip { background: #d8432f; color: #fff; border: 0; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 6px; box-shadow: 0 3px 10px rgba(0, 0, 0, .25); }
+.jd .leaflet-tooltip.jd-tip::before { border-top-color: #d8432f; }
+.jd-spots { display: flex; flex-direction: column; gap: 8px; }
+.jd-spot { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; background: #f6f8fa; border: 1.5px solid transparent; border-radius: 12px; padding: 12px 14px; transition: border-color .2s, background .2s; }
+.jd-spot:hover, .jd-spot.is-on { border-color: #17324d; background: #fff; }
+.jd-spot .jd-pin { flex-shrink: 0; box-shadow: none; }
+.jd-spot.is-site { background: #fdf1ef; }
+.jd .jd-spot-ko { font-size: 16px; font-weight: 800; color: #1d2733; line-height: 1.35; }
+.jd .jd-spot-en { font-size: 12px; color: #8a96a3; }
+.jd .jd-spot-d { margin-top: 2px; font-size: 13px; color: #55616f; }
+.jd .jd-spot-d strong { color: #d8432f; }
+.jd-spot { cursor: pointer; }
+.jd-spot-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.jd .jd-spot-links a { font-size: 12px; font-weight: 800; color: #0f7c8c !important; background: #fff; border: 1px solid #cfe3e6; border-radius: 999px; padding: 4px 11px; line-height: 1.3; }
+.jd .jd-spot-links a:hover { background: #0f7c8c; color: #fff !important; }
+.jd .leaflet-popup-content .jd-spot-links { margin-top: 8px; }
+.jd .jd-near-note { margin-top: 14px; font-size: 12px; color: #8a96a3; }
+
+/* 12.11 언어 전환 버튼 (KO · EN · 简体 · 繁體) — 주소는 각 a 태그의 href (한국어 / · 영어 /en · 간체 /chinese · 번체 /tw) */
+.jd-lang { flex-shrink: 0; display: flex; gap: 2px; background: #eef2f5; border-radius: 9px; padding: 3px; }
+.jd-lang a { font-size: 13px; font-weight: 800; color: #55616f; padding: 5px 9px; border-radius: 7px; line-height: 1.2; }
+.jd-lang a.is-on { background: #17324d; color: #fff !important; }
+.jd[lang^="zh"] { word-break: normal; line-break: strict; }
+@media (max-width: 480px) { .jd-call span { display: none; } .jd-call { padding: 8px 9px; } .jd-logo-ko { font-size: 15px !important; } .jd-logo-en { font-size: 10px; } .jd-hd-in { gap: 6px 6px !important; } .jd-lang { padding: 2px; } .jd-lang a { font-size: 11px !important; padding: 4px 5px !important; } }
+
+/* ④ 맨 아래 */
+.jd-ft { background: #17324d; color: #c5d0db; font-size: 13px; padding: 32px 0 28px; }
+.jd .jd-ft-name { font-size: 18px; font-weight: 800; color: #fff; }
+.jd-ft-info { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.jd-ft a { color: #fff !important; }
+.jd .jd-ft-copy { margin-top: 14px; font-size: 12px; color: #8fa1b3; }
+
+/* 12.16-8 메뉴가 5개라 PC 화면에서 한 줄에 들어가도록 */
+@media (max-width: 1440px) and (min-width: 769px) { .jd-hd-in { gap: 16px; } .jd-nav { flex-wrap: nowrap; gap: 0; } .jd-nav a { font-size: 15px; padding: 8px 9px; white-space: nowrap; } }
+@media (max-width: 1024px) {
+  .jd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jd-nav a { font-size: 15px; padding: 8px 10px; }
+}
+@media (max-width: 768px) {
+  .jd-hd { top: 10px; width: calc(100% - 20px); border-radius: 12px; }
+  .jd-hd > .jd-wrap { padding: 0 14px; }
+  .jd-hd-in { flex-wrap: wrap; gap: 6px 12px; padding: 10px 0 8px; min-height: 0; }
+  .jd section { scroll-margin-top: 120px; }
+  .jd-logo-ko { font-size: 19px; }
+  .jd-lang { margin-left: auto; }
+  .jd-lang a { font-size: 12px; padding: 4px 7px; }
+  .jd-call { margin-left: 0; padding: 8px 12px; font-size: 14px; }
+  .jd-call small { display: none; }
+  .jd-nav { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; gap: 2px; }
+  .jd-nav a { white-space: nowrap; font-size: 14px; padding: 6px 10px; }
+  .jd-hero { height: 100svh; min-height: 560px; max-height: 760px; padding: 130px 0 36px; }
+  .jd-kb-cap { right: 14px; bottom: 10px; font-size: 11px; }
+  .jd-intro { padding: 26px 0 30px; }
+  .jd .jd-hero-sub .jd-pc-only { display: none; }
+  .jd .jd-hero-title { font-size: 26px; }
+  .jd .jd-hero-sub { font-size: 15px; }
+  .jd .jd-hero-report-t { font-size: 15px; }
+  .jd-hero-report { padding: 14px 16px; }
+  .jd-sec { padding: 40px 0; }
+  .jd .jd-sec-title { font-size: 23px; }
+  .jd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .jd-card-body { padding: 12px; }
+  .jd .jd-card-title { font-size: 15px; }
+  .jd .jd-card-price { font-size: 20px; }
+  .jd-modal { padding: 0; }
+  .jd-box { border-radius: 0; min-height: 100%; }
+  .jd .jd-box-title { font-size: 20px; }
+  .jd .jd-box-price { font-size: 25px; }
+  .jd-info th { width: 96px; }
+  .jd-rp-grid { grid-template-columns: 1fr; }
+  .jd-feat { padding: 40px 0 8px; }
+  .jd-feat-row, .jd-feat-row.is-rev { grid-template-columns: 1fr; gap: 18px; margin-bottom: 44px; }
+  .jd .jd-feat-row .jd-feat-img, .jd .jd-feat-row.is-rev .jd-feat-img { order: -1; }
+  .jd .jd-feat-title { font-size: 24px; }
+  .jd .jd-feat-price { font-size: 20px; }
+  .jd .jd-feat-lead { font-size: 15px; }
+  .jd-near-grid { grid-template-columns: 1fr; }
+  .jd-map { height: 400px; }
+}
+</style>
+
+<div class="jd" lang="ko">
+
+  <!-- ① 머리 -->
+  <header class="jd-hd">
+    <div class="jd-wrap jd-hd-in">
+      <a class="jd-logo" href="#jd-top" aria-label="제주도엔 공인중개사 처음으로">
+        <span class="jd-logo-en">Jejudo-en</span>
+        <span class="jd-logo-ko">제주도엔 공인중개사</span>
+      </a>
+      <nav class="jd-nav" aria-label="매물 종류">
+        <a href="#jd-feat">위미 리조트 부지</a>
+        <a href="#jd-inv">투자 안내</a>
+        <a href="#jd-near">주변 호텔·리조트</a>
+        <a href="#jd-report" class="is-report">제2공항 리포트</a>
+        <a href="#jd-list" class="jd-nav-list">표선리 주택지</a>
+      </nav>
+      <div class="jd-lang" aria-label="Language"><a href="/" class="is-on" aria-current="true" lang="ko">KO</a><a href="/en" lang="en">EN</a><a href="/chinese" lang="zh-CN">简体</a><a href="/tw" lang="zh-TW">繁體</a></div>
+      <a class="jd-call" href="tel:010-8928-2533">
+        <svg class="jd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        <span><small>상담문의 </small>010-8928-2533</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 첫 화면 -->
+  <section class="jd-hero" id="jd-top">
+    <!-- ✏️ 12.09-3 첫 화면 사진 3장 (url 주소와 아래 설명 글만 바꾸면 됨 · 'background-position' 은 보이는 부분 조정) -->
+    <div class="jd-kb k1" style="background-image: url('https://cdn.imweb.me/thumbnail/20261204/eec98b505db00.jpg'); background-position: center 40%;" aria-hidden="true"></div>
+    <!-- ✏️ k2 = 위미항과 한라산 (12.09 고화질 사진으로 교체) -->
+    <div class="jd-kb k2" style="background-image: url('https://cdn.imweb.me/thumbnail/20261209/1f4df762e28f6.jpg'); background-position: center 35%;" aria-hidden="true"></div>
+    <div class="jd-kb k3" style="background-image: url('https://cdn.imweb.me/thumbnail/20261129/eff947d5c5bd0.jpg'); background-position: 30% center;" aria-hidden="true"></div>
+    <div class="jd-kb k4" style="background-image: url('https://cdn.imweb.me/thumbnail/20261129/03a11805e291b.jpg'); background-position: center 60%;" aria-hidden="true"></div>
+    <div class="jd-kb k5" style="background-image: url('https://cdn.imweb.me/thumbnail/20261209/905ba9849d195.jpg'); background-position: center 45%;" aria-hidden="true"></div>
+    <!-- ✏️ 12.17 구글 어스 항공 영상 : data-src = MP4 주소 · poster = 첫 장면 사진 주소 (둘 다 '' 안에) -->
+    <video class="jd-hero-video" data-src="https://jejudoen-realty.github.io/media/wimi_hero.mp4" data-src-mobile="https://jejudoen-realty.github.io/media/wimi_hero_mobile.mp4" poster="https://cdn.imweb.me/thumbnail/20261217/e2444e8229bc2.jpg" muted playsinline preload="none" aria-hidden="true"></video>
+    <div class="jd-hero-shade" aria-hidden="true"></div>
+    <span class="jd-kb-cap k1" aria-hidden="true">위미 앞바다</span>
+    <span class="jd-kb-cap k2" aria-hidden="true">위미항에서 바라본 한라산</span>
+    <span class="jd-kb-cap k3" aria-hidden="true">국가어항 위미항 · 위미웨이</span>
+    <span class="jd-kb-cap k4" aria-hidden="true">위미 현무암 해안</span>
+    <span class="jd-kb-cap k5" aria-hidden="true">카페 '서연의 집' · 영화 「건축학개론」 촬영지</span>
+    <div class="jd-wrap">
+      <span class="jd-hero-tag">서귀포시 남원읍 위미리 · 토지 매매</span>
+      <!-- ✏️ 큰 제목·작은 글은 자유롭게 바꾸세요 -->
+      <h1 class="jd-hero-title">제주에서 가장 따뜻한 바닷마을,<br>위미 리조트 부지</h1>
+      <p class="jd-hero-sub">약 2,365평 해안 토지<span class="jd-pc-only"> · 리조트 · 연수원 · 호텔 · 고급 별장 · 대형카페 부지로 추천합니다</span></p>
+    </div>
+  </section>
+
+  <!-- 첫 화면 바로 아래 : 제2공항 리포트 + 종류 버튼 (12.04 바다 사진이 잘 보이도록 히어로 밖으로 옮김) -->
+  <section class="jd-intro">
+    <div class="jd-wrap">
+      <!-- ✏️ 제2공항 리포트 -->
+      <div class="jd-hero-report">
+        <p class="jd-hero-report-k">제2공항 리포트</p>
+        <p class="jd-hero-report-t">제주 제2공항이 가시화되면 앞으로 <strong>성산·표선·남원</strong>의 건설 지형이 크게 바뀔 것으로 예상합니다. 노후화된 건축물을 대신할 다양한 주거·상업용 건물의 신축이 필요해집니다. 제2공항은 밀려드는 외국인 관광객 수용과 도민 안전을 위한 것인 만큼, 그에 따라 주변에 많은 상업·편의시설이 들어서며 <strong>동부 지역의 활성화</strong>가 기대됩니다.</p>
+      </div>
+      <div class="jd-hero-cats">
+        <a href="#jd-feat">위미 부지 자세히 보기</a>
+        <a href="#jd-video">영상으로 보기</a>
+        <a href="#jd-near">주변 호텔·리조트 지도</a>
+        <a href="#jd-list" class="jd-nav-list">표선리 주택지 보기</a>
+        <a href="tel:010-8928-2533">상담 010-8928-2533</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ②-1 대표 매물 : JD_LISTINGS 중 featured: true 인 매물이 순서대로 좌우 번갈아 나옴 -->
+  <section class="jd-feat" id="jd-feat">
+    <div class="jd-wrap">
+      <div class="jd-sec-head">
+        <div>
+          <h2 class="jd-sec-title">위미리 리조트 부지</h2>
+          <p class="jd-sec-sub">지도로 위치를 먼저 보시고, 자세히 보기에서 사진과 상세 정보를 확인하세요</p>
+        </div>
+      </div>
+      <div id="jdFeat"></div>
+      <p class="jd-feat-more">매매 및 투자 상담 · <a href="tel:010-8928-2533">010-8928-2533</a></p>
+    </div>
+  </section>
+
+  <!-- ②-1b 위미리 영상 (12.13) -->
+  <section class="jd-sec jd-video" id="jd-video">
+    <div class="jd-wrap jd-video-in">
+      <div class="jd-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/8Hk4YZRYrTk?rel=0&amp;playsinline=1" title="위미리 리조트 부지 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="jd-video-text">
+        <h2 class="jd-sec-title">영상으로 보는 위미리</h2>
+        <p class="jd-sec-sub">바다와 해안도로, 매물 토지, 위미항까지 43초에 담았습니다</p>
+        <a class="jd-video-btn" href="https://youtube.com/shorts/8Hk4YZRYrTk" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ②-1c 투자 안내 (12.16) — 가격·환율·문구는 여기서 고침 -->
+  <section class="jd-sec jd-inv" id="jd-inv">
+    <div class="jd-wrap">
+      <div class="jd-sec-head">
+        <div>
+          <h2 class="jd-sec-title">투자 안내</h2>
+          <p class="jd-sec-sub">연접 12필지 · 7,818㎡ (약 2,365평) · 서귀포시 남원읍 위미리</p>
+        </div>
+      </div>
+      <div class="jd-inv-grid">
+        <div class="jd-inv-box is-key">
+          <p class="jd-inv-k">방법 1 · 매매</p>
+          <p class="jd-inv-v">매매가 70억 원</p>
+          <p class="jd-inv-d">건축허가 진행 단계에 따라 거래 조건 협의 가능</p>
+        </div>
+        <div class="jd-inv-box is-key">
+          <p class="jd-inv-k">방법 2 · 공동개발 (JV)</p>
+          <p class="jd-inv-v">토지 출자 + 개발 파트너</p>
+          <p class="jd-inv-d">국내외 호텔·리조트 개발사와의 공동개발을 환영합니다 (토지주는 토지 출자, 파트너는 개발 자금·운영 담당).</p>
+        </div>
+        <div class="jd-inv-box">
+          <p class="jd-inv-k">핵심 지표</p>
+          <ul class="jd-inv-list">
+            <li><b>용도지역 :</b> 자연녹지지역 내 자연취락지구</li>
+            <li><b>건폐율 / 용적률 :</b> 50% / 100% · 최고 4층</li>
+            <li><b>추천 용도 :</b> 리조트 · 호텔 · 고급 별장 부지</li>
+            <li><b>도로 :</b> 왕복 2차로 해안도로에 접함</li>
+            <li><b>기반시설 :</b> 상수도 · 하수도 시설 갖춤</li>
+          </ul>
+        </div>
+        <div class="jd-inv-box">
+          <p class="jd-inv-k">외국인 매수 · 투자이민 안내</p>
+          <ul class="jd-inv-list">
+            <li><b>외국인 소유권 이전 :</b> 현재 지목은 전(田)입니다. 농지는 농업 자격 요건 때문에 바로 이전하기 어렵지만, 잔금 전 건축허가를 받으면 외국인 개인·외국 법인·타 지역 매수인도 소유권을 이전할 수 있습니다.</li>
+            <li><b>투자이민 :</b> 제주 관광·휴양시설 투자이민제(10억 원 이상, <span style="white-space:nowrap">F-2/F-5</span>)는 지정된 관광단지·관광지 안의 휴양시설에만 적용되며, 일반 개발 부지나 나대지는 해당되지 않습니다. 이 토지는 개발·자산가치 상승형 투자 물건이며 거주자격 혜택은 없습니다.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="jd-inv-note">※ 건축허가 진행 상황, 자세한 번지와 거래 조건은 문의 시 안내해 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ②-2 위미 주변 해안 호텔·리조트 지도 (12.09) — 표시할 곳은 script 의 JD_SPOTS 에서 고침 -->
+  <section class="jd-sec jd-near" id="jd-near">
+    <div class="jd-wrap">
+      <div class="jd-sec-head">
+        <div>
+          <h2 class="jd-sec-title">위미 주변 해안 호텔 · 리조트</h2>
+          <p class="jd-sec-sub">중문에서 성산까지, 제주 남쪽 해안을 따라 대형 호텔과 리조트가 이어집니다. 위미는 그 중간에 있습니다.</p>
+          <p class="jd-near-en">Wimi lies on Jeju's southern coast, between Jungmun and Seongsan — a shoreline lined with major hotels and resorts.</p>
+        </div>
+      </div>
+      <div class="jd-near-grid">
+        <div class="jd-map" id="jdMap" role="region" aria-label="위미 주변 호텔·리조트 지도"></div>
+        <div class="jd-spots" id="jdSpots"></div>
+      </div>
+      <p class="jd-near-note">※ 호텔·리조트 위치는 참고용이며, 표시된 호텔·리조트는 이 매물과 관련이 없습니다. 거리는 지도상 직선거리(약)이며 위미 매물 위치는 대략적으로 표시했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ② 다른 매물 (카드) -->
+  <section class="jd-sec" id="jd-list">
+    <div class="jd-wrap">
+      <div class="jd-sec-head">
+        <div>
+          <h2 class="jd-sec-title">표선리 주택지</h2>
+          <p class="jd-sec-sub">위치 지도와 분할도를 먼저 보시고, 누르면 사진과 자세한 정보를 볼 수 있어요</p>
+        </div>
+      </div>
+      <div class="jd-tabs" id="jdTabs" role="tablist"></div>
+      <div class="jd-grid" id="jdGrid"></div>
+    </div>
+  </section>
+
+  <!-- ③ 제2공항 리포트
+       ✏️ 아래 내용은 2026년 11월 기준 기사 내용을 정리한 것 — 새 소식이 나오면 고쳐 주세요
+       ⚠️ 부동산 광고에서 사실과 다르거나 부풀린 표현은 법으로 금지돼요 (공인중개사법 18조의2)
+          '확정 호재', '무조건 오른다' 같은 말은 쓰지 마세요 -->
+  <section class="jd-sec jd-report" id="jd-report">
+    <div class="jd-wrap">
+      <div class="jd-sec-head">
+        <div>
+          <h2 class="jd-sec-title">제2공항 리포트</h2>
+          <p class="jd-sec-sub">서귀포시 성산읍에 추진 중인 제주 제2공항, 지금 어디까지 왔을까요?</p>
+        </div>
+      </div>
+      <ul class="jd-rp-grid">
+        <li class="jd-rp"><p class="jd-rp-k">위치 · 규모</p><p class="jd-rp-v">서귀포시 성산읍 온평리 일대</p><p class="jd-rp-d">길이 3,200m 활주로를 갖춘 새 공항 계획</p></li>
+        <li class="jd-rp"><p class="jd-rp-k">진행 단계</p><p class="jd-rp-v">기본계획 고시 (2024년 9월)</p><p class="jd-rp-d">국토교통부 추산 총사업비 약 5조 4,500억 원 · 지금은 환경영향평가 절차가 진행 중</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ④ 맨 아래 : 중개사무소 정보 (공인중개사법상 광고에 꼭 적어야 하는 항목 포함) -->
+  <footer class="jd-ft">
+    <div class="jd-wrap">
+      <p class="jd-ft-name">제주도엔 공인중개사</p>
+      <div class="jd-ft-info">
+        <span>대표(개업공인중개사) : 최유지</span>
+        <span>중개사무소 등록번호 : 제50110-2026-00013호</span>
+        <span>사업자등록번호 : 718-05-03194</span>
+        <span>소재지 : 제주특별자치도 제주시 은남3길 29, B1층(연동)</span>
+        <span>상담문의 : <a href="tel:010-8928-2533">010-8928-2533</a></span>
+        <span>인스타그램 : <a href="https://www.instagram.com/jejudoen" target="_blank" rel="noopener">@jejudoen</a></span>
+      </div>
+      <p class="jd-ft-copy">© 제주도엔 공인중개사. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 더보기 창 (매물 카드를 누르면 열림) -->
+  <div class="jd-modal" id="jdModal" role="dialog" aria-modal="true" aria-labelledby="jdMTitle">
+    <div class="jd-box">
+      <div class="jd-box-top">
+        <span class="jd-box-cat" id="jdMCat"></span>
+        <button type="button" class="jd-x" id="jdMClose">닫기 ✕</button>
+      </div>
+      <div class="jd-gal-main" id="jdMMain"></div>
+      <p class="jd-cap" id="jdMCap"></p>
+      <div class="jd-thumbs" id="jdMThumbs"></div>
+      <div class="jd-box-body">
+        <h3 class="jd-box-title" id="jdMTitle"></h3>
+        <p class="jd-box-price" id="jdMPrice"></p>
+        <table class="jd-info"><tbody id="jdMInfo"></tbody></table>
+        <p class="jd-desc" id="jdMDesc"></p>
+        <div class="jd-box-btns">
+          <a class="jd-btn-call" href="tel:010-8928-2533">📞 전화 상담</a>
+          <a class="jd-btn-sms" id="jdMSms" href="sms:010-8928-2533">💬 문자 문의</a>
+          <a class="jd-btn-map" id="jdMMap" href="#" target="_blank" rel="noopener">🗺️ 지도에서 보기</a>
+          <a class="jd-btn-rv" id="jdMRv" href="#" target="_blank" rel="noopener">📍 로드뷰로 보기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ================================================================
+   ✏️ 매물 목록 — 여기만 고치면 카드와 '더보기' 창이 같이 바뀌어요
+   cat    : 종류 → '토지' / '상가건물' / '주택·펜션' / '호텔' 중 하나
+   title  : 카드 제목 (\n 을 넣으면 줄바꿈)
+   price  : 가격 (법에 따라 '협의' 말고 금액 하나로 적기)
+   tag    : 카드 아래 #태그 한 줄
+   photos : [사진 파일 이름, 사진 아래 설명] 목록, 첫 번째가 대표사진 (주소는 맨 위 JD_PHOTO_URL에)
+   info   : 더보기 창의 정보 표 (인터넷 매물 광고에 꼭 적어야 하는 항목)
+            토지 : 소재지 · 면적(㎡) · 가격 · 종류 · 거래형태
+            건물이면 여기에 더해 총층수 · 사용승인일 · 방향 · 방/욕실 수 · 입주가능일 · 주차대수 · 관리비
+   desc   : 자세한 설명 (줄바꿈 그대로 보임)
+   map    : 지도 검색에 쓸 주소 (지번까지 넣으면 더 정확)
+   ================================================================ */
+/* ✏️ 사진 주소 — 아임웹에 사진을 올린 뒤, 파일 이름 옆 '' 안에 그 사진 주소를 붙여 넣으세요
+      (컴퓨터 '위미항 > 홈페이지용' 폴더의 파일 이름과 똑같아요 · 비어 있으면 '사진 준비 중'이 보임) */
+var JD_PHOTO_URL = {
+  '위미리_02_토지.jpg': '',
+  '위미리_03_주변길.jpg': '',
+  '위미리_04_바다노을.jpg': '',
+  '위미리_07_서연의집앞.jpg': '',
+  '위미리_08_카페서연.jpg': '',
+  '위미리_10_위미항주변.jpg': '',
+  /* ✏️ 12.10 새 사진 2장 — 아임웹에 올린 뒤 '' 안에 주소를 넣으면 '매물 자세히 보기'에 나타남 (비어 있으면 자동으로 건너뜀) */
+  '위미리_들녘과한라산.jpg': 'https://cdn.imweb.me/thumbnail/20261210/73f5ef300380a.jpg',
+  '위미항_보트계류장.jpg': 'https://cdn.imweb.me/thumbnail/20261210/d6bfd45e53b78.jpg',
+  /* 12.16-2 표선리 사진
+     ✏️ 12.16-7 글씨를 '샤갈의 마을'로 고친 새 사진 3장(표선사진 폴더의 샤갈의마을_분할도.png · 샤갈의마을_인스타_01.jpg · _02.jpg)을
+        아임웹에 올린 뒤, 아래 '표선리_분할도.png' · '표선리_인스타_01.jpg' · '표선리_인스타_02.jpg' 의 주소를 새 주소로 바꾸세요 */
+  '표선리_01_위치지도.jpg': 'https://cdn.imweb.me/thumbnail/20261129/d26a046b33657.jpg',
+  '표선리_분할도.png': 'https://cdn.imweb.me/thumbnail/20261216/375973ae854f6.png',   /* 12.16-3 '샤갈의 마을' 분할도 */
+  '표선리_인스타_01.jpg': 'https://cdn.imweb.me/thumbnail/20261216/11ca3c176fa9b.jpg',
+  '표선리_인스타_02.jpg': 'https://cdn.imweb.me/thumbnail/20261216/e04d459e26557.jpg',
+  '표선리_인스타_03.jpg': 'https://cdn.imweb.me/thumbnail/20261201/51931e12b722b.jpg',
+  '표선리_약도.png': 'https://cdn.imweb.me/thumbnail/20261217/f5aed47b8b074.png'   /* ✏️ 12.17-2 위치 약도 — 아임웹에 올린 뒤 주소 넣기 */
+};
+
+var JD_LISTINGS = [
+  {
+    cat: '토지',
+    no: '01',          /* ✏️ 매물 번호 (사진 왼쪽 위에 '매물 01'로 표시) */
+    featured: true,   /* ✏️ true = 위쪽 '대표 매물'에 크게 / 지우면 아래 카드로 */
+    eyebrow: '토지 매매 · 서귀포시 남원읍 위미리',
+    headline: '제주에서 가장 따뜻한 <em>바닷마을</em>, 위미',
+    /* ✏️ 12.10 소개글에서 크게·굵게 강조할 글자 (소개글에 있는 글자와 똑같이 적기) */
+    hl: ['감귤 주산지', '국가어항', '다기능어항(피셔리나형)', '해양레저 기능', '위미항 개발계획', '낚시터', '지귀도', '섭섬', '건축학개론', '서연이네 카페', '외국 휴양지', '휴양형 리조트 입지', '고급 별장', 'K-컬처', '멋진 경관과 입지', '리조트·연수원·호텔·고급 별장·대형 카페'],
+    lead: "1. 제주에서도 가장 따뜻한 지역으로 감귤 주산지로 유명하며, 위미항은 국가어항이자 다기능어항(피셔리나형)으로 선정되어, 요트·레저보트·마리나 등 해양레저 기능을 강화하는 위미항 개발계획이 추진되고 있습니다.\n2. 토지 앞바다에는 낚시터로 유명한 지귀도와 섭섬이 있으며, 영화 「건축학개론」의 무대가 된 '서연이네 카페'에는 지금도 영화 속 추억과 아름다운 바다를 감상하려는 사람들이 모여듭니다.\n3. 아름답고 아늑한 바다 분위기는 여느 외국 휴양지 못지않으며, 제주 해안을 따라 많은 호텔이 성업 중입니다. 제2공항이 개설되면 더 많은 외국 관광객이 제주를 찾으면서 이 토지의 활용도가 커질 것으로 기대됩니다.\n4. 예로부터 남원읍은 따뜻한 기후와 바다를 바라보는 남향 지형 덕분에 휴양형 리조트 입지로 꼽혀 고급 별장이 많이 생겨났습니다.\n5. 지금 대한민국은 K-컬처의 영향으로 밀려드는 외국 관광객으로 인해 호텔 등 숙박시설이 모자라, 많은 오피스 빌딩 등이 호텔로의 변신을 꾀하고 있는 중입니다. 대한민국 관광의 제1관문인 제주도 역시 지금 성업 중인 호텔들과 더불어 앞으로 많은 호텔 등이 필요할 것으로 생각되는바, 본 위미리 토지는 제주도에서 멋진 경관과 입지를 자랑하는 몇 안 남은 입지가 될 것으로 기대됩니다.\n6. 리조트·연수원·호텔·고급 별장·대형 카페 부지로 가치가 높은 토지입니다.",
+    title: '서귀포 위미리 바닷가 토지\n자연취락지구 약 2,365평',
+    price: '',          /* ✏️ 12.09 가격 비움 → 화면에서 가격 줄이 안 보임. 다시 넣으려면 '00억' 처럼 금액을 적기 */
+    tag: '# 4층 건축 가능 · 위미항 인근',
+    /* 사진 : [파일 이름, 사진 아래 설명] — 첫 번째가 카드 대표사진 */
+    photos: [
+      ['https://cdn.imweb.me/thumbnail/20261129/c6b61e6fa28a6.jpg', '매물 위치 · 위미항 일대 지도 (지도 © kakao)'],
+      /* 12.04 새로 찍은 사진 */
+      ['위미리_들녘과한라산.jpg', '위미리 들녘과 한라산'],
+      ['https://cdn.imweb.me/thumbnail/20261209/1f4df762e28f6.jpg', '위미항과 한라산'],
+      ['위미항_보트계류장.jpg', '위미항 보트 계류장'],
+      ['https://cdn.imweb.me/thumbnail/20261204/841ca7ed91560.jpg', '위미항 해상 보행교(위미웨이)'],
+      ['https://cdn.imweb.me/thumbnail/20261204/853f67d8cb125.jpg', '국가어항 위미항'],
+      /* 11.29 사진 */
+      ['https://cdn.imweb.me/thumbnail/20261129/256d8f1f242fe.jpg', '국가어항 위미항'],
+      ['https://cdn.imweb.me/thumbnail/20261129/b3c744657cdd0.jpg', '국가어항 위미항'],
+      ['https://cdn.imweb.me/thumbnail/20261129/eff947d5c5bd0.jpg', '국가어항 위미항'],
+      ['https://cdn.imweb.me/thumbnail/20261204/ff345b551a675.jpg', '현무암 해안을 따라 난 산책길'],
+      ['https://cdn.imweb.me/thumbnail/20261204/341d3817c6a2f.jpg', '등대가 보이는 위미 현무암 해안'],
+      ['https://cdn.imweb.me/thumbnail/20261204/1552ad402077d.jpg', '돌담 너머로 보이는 위미 바다'],
+      ['https://cdn.imweb.me/thumbnail/20261129/727f75e4c2cf2.jpg', '위미 해안'],
+      ['https://cdn.imweb.me/thumbnail/20261129/03a11805e291b.jpg', '위미 해안'],
+      ['https://cdn.imweb.me/thumbnail/20261129/4d972f7c1e8ff.jpg', '위미 해안'],
+      ['https://cdn.imweb.me/thumbnail/20261204/aa9ae6c30c8b7.jpg', '위미리 주변 환경 · 바위와 물웅덩이 너머 한라산'],
+      ['https://cdn.imweb.me/thumbnail/20261204/18b03cb6fe506.jpg', "카페 '서연의 집'"]
+    ],
+    info: [
+      ['소재지', '제주특별자치도 서귀포시 남원읍 위미리 (자세한 번지는 문의 시 안내)'],
+      ['면적', '7,818㎡ (약 2,365평)'],
+      ['종류', '토지 · 자연녹지지역 내 자연취락지구 (건폐율 50%, 용적률 100%, 최고 4층 건축 가능)'],
+      ['거래형태', '매매'],
+      ['입지', "국가어항 위미항 · 제주올레 5코스 인근 · 카페 '서연의 집' 옆"]
+    ],
+    desc: "제주에서 가장 따뜻한 바닷마을, 위미.\n영화 '건축학개론' 서연의 집 바로 옆, 약 2,365평 토지를 소개합니다.\n\n휴양 리조트 · 연수원 · 호텔 · 고급 별장 · 대형카페 부지로 추천합니다.\n제주 제2공항(성산) 추진으로 해외 관광객 출입국이 편리해지면 서귀포 해안 숙박시설 수요가 더 늘어날 것으로 기대됩니다.",
+    map: '제주특별자치도 서귀포시 남원읍 위미리',
+    /* ✏️ 로드뷰: 카카오맵 로드뷰 주소 (12.09 위미리 2943-2번지 앞 위미해안로 → 2947번지·위미항 방향). pan = 바라보는 방향(0 북 · 90 동 · 180 남 · 270 서). 지우면 버튼이 사라져요 */
+    roadview: 'https://map.kakao.com/?map_type=TYPE_MAP&map_attribute=ROADVIEW&panoid=1207675988&pan=240&tilt=0&zoom=0&urlLevel=3&urlX=420332&urlY=-62007'
+  },
+  /* 12.16-2 표선리 토지 (아래 '다른 매물' 칸에 카드로 나옴) · 12.16-3 '샤갈의 마을' 분할도 · 평당 170만 원 */
+  {
+    cat: '토지',
+    no: '02',
+    eyebrow: '토지 매매 · 서귀포시 표선면 표선리',
+    headline: '<em>교통 · 교육 · 생활</em>의 중심, 표선',
+    hl: ['온화한 기후', '휴양주택지', '동호인주택', '고급 별장', 'IB학교', '표선해수욕장', '해비치 호텔', '표선 상권 중심지', '공항버스로 약 1시간', '사방으로 통하는 교통망', '제2공항 예정지', '필지별 분할면적'],
+    lead: "1. 제주 남쪽의 온화한 기후 덕분에 서울 등 수도권 자산가들의 휴양주택지로 인기가 높은 표선에서도 손꼽히는 입지입니다.\n2. 자연녹지지역(건폐율 20%, 최고 4층)으로 동호인주택·고급 별장·전원주택·펜션·빌라 등 다양한 용도를 아우를 수 있는 입지입니다.\n3. 도보 5~10분 안에 IB학교로 유명한 표선 초·중·고등학교가 있으며, 표선해수욕장과 해비치 호텔이 가까이 있습니다.\n4. 표선 상권 중심지에 있어 학교·병의원·대형마트·은행 등 생활 편의시설을 모두 누릴 수 있습니다.\n5. 번영로를 통해 제주국제공항까지 공항버스로 약 1시간이며, 번영로와 동서 양쪽 일주도로로 사방으로 통하는 교통망을 갖췄습니다.\n6. 제2공항 예정지(성산)와 가까워 투자용으로도 주목받는 입지입니다.\n7. 필지별 분할면적 : 121평~336평",
+    title: '서귀포시 표선면 표선리\n토지 약 1,650평 · 9필지 분할',
+    price: '평당 170만 원',
+    /* ✏️ 12.16-4 바깥 카드에 크게 나란히 보일 사진 2장 (파일 이름 또는 주소) · 지우면 보통 카드로 */
+    /* ✏️ 12.17-2 앞면 4칸 : 위치 지도 → 항공 영상(mp4 주소) → 위치 약도 → 분할도 (주소가 빈 칸은 자동으로 빠짐) */
+    wide: ['표선리_01_위치지도.jpg', 'https://jejudoen-realty.github.io/media/pyoseon_card.mp4?v=1218', '표선리_약도.png', '표선리_분할도.png'],
+    wideCap: ['위치 지도', '표선리 → 표선해수욕장 항공 영상', '위치 약도', "'샤갈의 마을' 분할도"],
+    tag: '# 자연녹지 · 4층 건축 가능 · 9필지 분할',
+    photos: [
+      ['표선리_01_위치지도.jpg', '위치 예시 지도 · 표선리 (지도 © NAVER)'],
+      ['표선리_약도.png', '표선리 위치 약도 · 제주국제공항에서 번영로로 공항버스 약 1시간 (실제 축척과 다름)'],
+      ['표선리_분할도.png', "'샤갈의 마을' 분할도 · 9필지 (참고용 그림, 정확한 경계·면적은 측량도 기준)"],
+      ['표선리_인스타_01.jpg', '반듯하게 정리된 샤갈의 마을 토지'],
+      ['표선리_인스타_02.jpg', '포장도로와 바로 맞닿은 샤갈의 마을 토지'],
+      ['표선리_인스타_03.jpg', '도로에서 본 표선리 토지와 이웃 주택']
+    ],
+    info: [
+      ['소재지', '제주특별자치도 서귀포시 표선면 표선리 (자세한 번지는 문의 시 안내)'],
+      ['면적', '9필지 합계 5,454㎡ (약 1,649.8평)'],
+      ['가격', '평당 170만 원'],
+      ['종류', '토지 · 자연녹지지역 (건폐율 20%, 최고 4층 건축 가능)'],
+      ['추천 용도', '동호인주택 · 고급 별장 · 전원주택 · 펜션 · 빌라'],
+      ['거래형태', '매매 (전체 또는 필지별)']
+    ],
+    map: '제주특별자치도 서귀포시 표선면 표선리 380-3'   /* 12.16-6 '지도에서 보기'가 이 번지를 바로 가리키게 함 */
+  }
+  /* ✏️ 매물 추가 : 위 { ... } 묶음 하나를 통째로 복사해서 쉼표(,) 뒤에 붙이고 내용만 바꾸세요 */
+];
+
+/* ================================================================
+   ✏️ 위미 주변 호텔·리조트 지도 (12.09)
+   n  : 지도 동그라미 안 글자 / ko · en : 이름 / area : 지역 / ll : [위도, 경도]
+   type : 'site' = 위미 매물 (번지가 안 드러나게 큰 원으로 대략 표시) · 'air' = 제2공항 예정지
+   ⚠️ 위치는 대략값이에요. 지도에서 핀이 어긋나 보이면 카카오맵에서 그 호텔을 찾아
+      주소창 근처 '좌표'를 보고 ll 숫자만 바꾸면 됩니다.
+   ================================================================ */
+var JD_SPOTS = [
+  { n: '★', type: 'site', ko: '위미리 리조트 부지 (대략 위치)', en: 'Wimi-ri resort site (approx.)', area: '서귀포시 남원읍 위미리', ll: [33.2730, 126.6620] },
+  { n: '1', ko: '신라호텔 · 롯데호텔', en: 'The Shilla Jeju · Lotte Hotel Jeju', area: '중문관광단지', ll: [33.2480, 126.4095], links: [['신라호텔 홈페이지', 'https://www.shillahotels.com/ko/theshilla/jeju/index.do'], ['롯데호텔 홈페이지', 'https://www.lottehotel.com/jeju-hotel/ko']] },
+  { n: '2', ko: 'JW 메리어트 제주', en: 'JW Marriott Jeju Resort & Spa', area: '서귀포시 호근동', ll: [33.2405, 126.5232], links: [['홈페이지', 'https://www.marriott.com/cjuju']] },
+  { n: '3', ko: '소노캄 제주 (구 대명 샤인빌)', en: 'Sono Calm Jeju', area: '표선면 (남원 쪽 해안)', ll: [33.3110, 126.8165], links: [['홈페이지', 'https://www.sonohotelsresorts.com/calm_jj']] },
+  { n: '4', ko: '해비치 호텔 & 리조트', en: 'Haevichi Hotel & Resort Jeju', area: '표선면 표선리', ll: [33.3237, 126.8440], links: [['홈페이지', 'https://www.haevichi.com/jeju/ko/']] },
+  { n: '5', ko: '휘닉스 아일랜드', en: 'Phoenix Island (Seopjikoji)', area: '성산읍 섭지코지', ll: [33.4325, 126.9280], links: [['홈페이지', 'https://phoenixhnr.co.kr/page/main/jeju']] },
+  { n: '✈', type: 'air', ko: '제주 제2공항 예정지 (추진 중)', en: 'Planned Jeju 2nd Airport', area: '성산읍 온평리 일대', ll: [33.4150, 126.8700] }
+];
+
+/* 12.09-8 첫 화면을 페이지 맨 위까지 끌어올림 (아임웹 섹션 위 여백이 있어도 사진이 화면 맨 위부터 꽉 차게) */
+(function () {
+  var hero = document.getElementById('jd-top');
+  if (!hero) return;
+  function lift() {
+    /* 12.12 아임웹이 화면 크기에 따라 페이지를 축소(zoom)해도 사진이 좌우 끝까지 차도록 보정 */
+    var z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+    if (z !== 1) {
+      var w = document.documentElement.clientWidth / z;
+      hero.style.width = w + 'px';
+      hero.style.marginLeft = hero.style.marginRight = 'calc(50% - ' + (w / 2) + 'px)';
+    } else {
+      hero.style.width = hero.style.marginLeft = hero.style.marginRight = '';
+    }
+    hero.style.marginTop = '0px';
+    var top = hero.getBoundingClientRect().top + window.pageYOffset;
+    if (top > 0 && top < 400) hero.style.marginTop = (-top) + 'px';
+  }
+  lift();
+  window.addEventListener('load', lift);
+  window.addEventListener('resize', lift);
+})();
+
+/* 12.17 첫 화면 영상 : PC(가로 1025px 이상)에서만 불러와 재생 · 주소가 비었거나 재생이 안 되면 사진 슬라이드 그대로 */
+(function () {
+  var hero = document.getElementById('jd-top');
+  var v = hero && hero.querySelector('.jd-hero-video');
+  if (!v) return;
+  var mm = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+  /* PC(가로 1025px 이상) = 가로 영상 · 휴대폰 세로 화면(768px 이하) = 세로 영상 · 그 사이(태블릿 등) = 사진 슬라이드 */
+  var url = '';
+  if (mm('(min-width: 1025px)')) url = v.getAttribute('data-src') || '';
+  else if (mm('(max-width: 768px) and (orientation: portrait)')) url = v.getAttribute('data-src-mobile') || '';
+  url = url.trim();
+  if (!url || mm('(prefers-reduced-motion: reduce)')) { v.parentNode.removeChild(v); return; }
+  if (mm('(max-width: 768px)')) v.removeAttribute('poster');   /* 휴대폰은 가로 첫 장면 사진 대신 바로 영상 */
+  v.muted = true;
+  var t = null;
+  /* 영상 시작 : 영상이 서서히 나타난 뒤(1.2초) 뒤쪽 사진 슬라이드를 멈춤 */
+  v.addEventListener('playing', function () {
+    hero.classList.add('has-video');
+    clearTimeout(t);
+    t = setTimeout(function () { hero.classList.add('kb-off'); }, 1300);
+  });
+  /* 영상 끝(한 바퀴) 또는 오류 : 영상은 서서히 사라지고 사진 슬라이드가 첫 장부터 이어짐 */
+  function toPhotos() {
+    clearTimeout(t);
+    hero.classList.remove('has-video', 'kb-off');
+  }
+  v.addEventListener('ended', toPhotos);
+  v.addEventListener('error', toPhotos);
+  v.preload = 'auto';
+  v.src = url;
+  var p = v.play();
+  if (p && p.catch) p.catch(function () {});
+})();
+
+(function () {
+  var mapBox = document.getElementById('jdMap'), list = document.getElementById('jdSpots');
+  if (!mapBox || !list) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var site = JD_SPOTS.filter(function (s) { return s.type === 'site'; })[0];
+  function km(a, b) {
+    var R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+    var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return Math.round(2 * R * Math.asin(Math.sqrt(h)));
+  }
+  function dist(s) { return (site && s !== site) ? '위미에서 직선 약 ' + km(site.ll, s.ll) + 'km' : ''; }
+  /* 12.13 호텔 공식 홈페이지 바로가기 (새 창) */
+  function linksHtml(s) {
+    if (!s.links || !s.links.length) return '';
+    return '<span class="jd-spot-links">' + s.links.map(function (l) {
+      return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>';
+    }).join('') + '</span>';
+  }
+  function pinCls(s) { return 'jd-pin' + (s.type === 'site' ? ' is-site' : s.type === 'air' ? ' is-air' : ''); }
+
+  /* 오른쪽 목록 */
+  var h = '';
+  JD_SPOTS.forEach(function (s, i) {
+    var d = dist(s);
+    h += '<div class="jd-spot' + (s.type === 'site' ? ' is-site' : '') + '" data-s="' + i + '" role="button" tabindex="0">' +
+           '<span class="' + pinCls(s) + '">' + esc(s.n) + '</span>' +
+           '<span><span class="jd-spot-ko">' + esc(s.ko) + '</span><br>' +
+           '<span class="jd-spot-en">' + esc(s.en) + '</span><br>' +
+           '<span class="jd-spot-d">' + esc(s.area) + (d ? ' · <strong>' + esc(d) + '</strong>' : '') + '</span>' +
+           linksHtml(s) + '</span>' +
+         '</div>';
+  });
+  list.innerHTML = h;
+
+  /* 지도 (Leaflet + OpenStreetMap, 키 없이 무료) */
+  function load(cb) {
+    if (window.L && window.L.map) return cb();
+    var css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+    js.onload = cb;
+    js.onerror = function () { mapBox.innerHTML = '<div class="jd-map-fail">지도를 불러오지 못했어요. 오른쪽 목록을 참고해 주세요.</div>'; };
+    document.head.appendChild(js);
+  }
+
+  load(function () {
+    var L = window.L;
+    var map = L.map(mapBox, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+
+    var marks = [];
+    JD_SPOTS.forEach(function (s, i) {
+      var big = s.type === 'site', sz = big ? 38 : 30;
+      if (big) L.circle(s.ll, { radius: 900, color: '#d8432f', weight: 2, fillColor: '#d8432f', fillOpacity: .15 }).addTo(map);
+      var m = L.marker(s.ll, {
+        icon: L.divIcon({ className: '', html: '<span class="' + pinCls(s) + '">' + esc(s.n) + '</span>', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2], popupAnchor: [0, -sz / 2] }),
+        zIndexOffset: big ? 1000 : 0
+      }).addTo(map);
+      var d = dist(s);
+      m.bindPopup('<b>' + esc(s.ko) + '</b><i>' + esc(s.en) + '</i><span>' + esc(s.area) + (d ? '<br>' + esc(d) : '') + '</span>' + linksHtml(s));
+      if (big) m.bindTooltip('위미 매물', { permanent: true, direction: 'top', offset: [0, -20], className: 'jd-tip' });
+      marks[i] = m;
+    });
+    map.fitBounds(L.latLngBounds(JD_SPOTS.map(function (s) { return s.ll; })), { padding: [36, 36] });
+
+    function pick(e) {
+      if (e.target.closest('a')) return;   /* 홈페이지 링크를 누른 경우는 지도 이동 안 함 */
+      var b = e.target.closest('[data-s]');
+      if (!b) return;
+      var i = +b.getAttribute('data-s');
+      var on = list.querySelectorAll('.jd-spot');
+      for (var k = 0; k < on.length; k++) on[k].classList.toggle('is-on', k === i);
+      map.flyTo(JD_SPOTS[i].ll, 13, { duration: .8 });
+      marks[i].openPopup();
+      if (window.innerWidth <= 768) mapBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    list.addEventListener('click', pick);
+    list.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
+  });
+})();
+
+(function () {
+  var CATS = ['전체', '토지', '상가건물', '주택·펜션', '호텔'];
+  var tabs = document.getElementById('jdTabs');
+  var grid = document.getElementById('jdGrid');
+  if (!tabs || !grid) return;
+  var current = '전체';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var NOIMG = '<div class="jd-noimg"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>사진 준비 중</div>';
+
+  function src(ph) { var n = ph && (typeof ph === 'string' ? ph : ph[0]); if (!n) return ''; if (/^https?:\/\//.test(n)) return n; return JD_PHOTO_URL[n] || ''; }
+  function shown(it) { return (it.photos || []).filter(function (ph) { return !!src(ph); }); }
+  function badge(it) { return it.no ? '<span class="jd-no">매물 ' + esc(it.no) + '</span>' : ''; }
+  function cap(ph) { return (ph && ph[1]) || ''; }
+  /* 12.10 강조 글자(hl)를 <strong class="jd-hl"> 로 감싸기 */
+  function hl(text, words) {
+    var t = esc(text);
+    if (!words || !words.length) return t;
+    var list = words.slice().sort(function (a, b) { return b.length - a.length; })
+      .map(function (w) { return esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    return t.replace(new RegExp('(' + list.join('|') + ')', 'g'), '<strong class="jd-hl">$1</strong>');
+  }
+
+  function drawTabs() {
+    var h = '';
+    CATS.forEach(function (c) {
+      h += '<button type="button" class="jd-tab' + (c === current ? ' is-on' : '') + '" role="tab" aria-selected="' + (c === current) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    });
+    tabs.innerHTML = h;
+  }
+
+  function drawCards() {
+    var h = '', n = 0;
+    JD_LISTINGS.forEach(function (it, i) {
+      if (it.featured) return;
+      if (current !== '전체' && it.cat !== current) return;
+      n++;
+      /* 12.16-4 wide : 사진을 크게 나란히 · 12.17-2 mp4 는 영상으로, 주소가 빈 칸은 건너뜀 */
+      if (it.wide && it.wide.length) {
+        var imgs = '';
+        it.wide.forEach(function (w, k) {
+          var u = src(w);
+          if (!u && k) return;
+          var vid = /\.mp4(\?|$)/i.test(u), cap = ((it.wideCap || [])[k]) || it.title.replace(/\n/g, ' ');
+          imgs += '<div class="jd-wide-img' + (vid ? ' is-video' : k ? ' is-plan' : '') + (/약도/.test(w) ? ' is-map2' : '') + '">' +
+                    (vid ? '<video class="jd-wide-video" data-src="' + esc(u) + '" muted playsinline preload="none" aria-label="' + esc(cap) + '"></video>'
+                         : u ? '<img src="' + esc(u) + '" alt="' + esc(cap) + '">' : NOIMG) +
+                    (k === 0 ? '<span class="jd-cat">' + esc(it.cat) + '</span>' : '')   /* 12.16-10 '매물 02' 표시 뺌 */ +
+                    ((it.wideCap || [])[k] ? '<span class="jd-wide-cap">' + esc(it.wideCap[k]) + '</span>' : '') +
+                  '</div>';
+        });
+        h += '<button type="button" class="jd-card jd-card-wide" data-i="' + i + '">' +
+               '<div class="jd-wide-imgs">' + imgs + '</div>' +
+               '<div class="jd-card-body">' +
+                 '<p class="jd-card-title">' + esc(it.title.replace(/\n/g, ' ')) + '</p>' +
+                 (it.price ? '<p class="jd-card-price">' + esc(it.price) + '</p>' : '') +
+                 (it.tag ? '<p class="jd-card-tag">' + esc(it.tag) + '</p>' : '') +
+                 '<p class="jd-card-more">사진 · 상세 정보 더보기 ›</p>' +
+               '</div></button>';
+        return;
+      }
+      var ph0 = shown(it)[0];
+      var img = ph0 ? '<img src="' + esc(src(ph0)) + '" alt="' + esc(it.title.replace(/\n/g, ' ')) + '" loading="lazy">' : NOIMG;
+      h += '<button type="button" class="jd-card" data-i="' + i + '">' +
+             '<div class="jd-card-img">' + img + badge(it) + '<span class="jd-cat">' + esc(it.cat) + '</span></div>' +
+             '<div class="jd-card-body">' +
+               '<p class="jd-card-title">' + esc(it.title) + '</p>' +
+               (it.price ? '<p class="jd-card-price">' + esc(it.price) + '</p>' : '') +
+               (it.tag ? '<p class="jd-card-tag">' + esc(it.tag) + '</p>' : '') +
+               '<p class="jd-card-more">더보기 ›</p>' +
+             '</div></button>';
+    });
+    if (!n) h = '<div class="jd-empty">' + (current === '전체' ? '새 매물' : esc(current) + ' 매물') + '을 준비하고 있어요. 찾으시는 조건이 있으면 <a href="tel:010-8928-2533">010-8928-2533</a>으로 문의 주세요.</div>';
+    grid.innerHTML = h;
+  }
+
+  /* 12.17-2 카드 속 영상 : 화면에 보일 때만 불러와 재생 (데이터 절약) · 재생이 안 되면 그 칸을 뺌
+     ✏️ 12.17-3 JD_CARD_LOOPS 번 재생한 뒤 첫 장면(표선해수욕장)에서 멈춤 — 숫자만 바꾸면 됨 */
+  var JD_CARD_LOOPS = 2;
+  function startVideos() {
+    var vs = grid.querySelectorAll('video.jd-wide-video');
+    for (var q = 0; q < vs.length; q++) (function (v) {
+      v.muted = true;
+      var plays = 0, done = false;
+      v.addEventListener('error', function () { var c = v.parentNode; if (c && c.parentNode) c.parentNode.removeChild(c); });
+      v.addEventListener('ended', function () {
+        plays++;
+        if (plays < JD_CARD_LOOPS) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else { done = true; v.currentTime = 0; v.pause(); }
+      });
+      function go() { if (done) return; if (!v.src) { v.src = v.getAttribute('data-src'); } var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (!('IntersectionObserver' in window)) { go(); return; }
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else if (v.src) v.pause(); }); }, { rootMargin: '200px' }).observe(v);
+    })(vs[q]);
+  }
+
+  function setCat(c) { current = c; drawTabs(); drawCards(); startVideos(); }
+
+  tabs.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (b) setCat(b.getAttribute('data-cat'));
+  });
+  var gos = document.querySelectorAll('.jd [data-go]');
+  for (var g = 0; g < gos.length; g++) gos[g].addEventListener('click', function () { setCat(this.getAttribute('data-go')); });
+
+  /* ---- 더보기 창 (휴대폰 뒤로가기를 누르면 창만 닫힘) ---- */
+  var modal = document.getElementById('jdModal');
+  var mMain = document.getElementById('jdMMain'), mThumbs = document.getElementById('jdMThumbs');
+
+  function showPhoto(it, k) {
+    var p = shown(it);
+    mMain.innerHTML = src(p[k]) ? '<img src="' + esc(src(p[k])) + '" alt="' + esc(it.title.replace(/\n/g, ' ')) + ' 사진 ' + (k + 1) + '">' : NOIMG;
+    document.getElementById('jdMCap').textContent = p[k] ? ((k + 1) + ' / ' + p.length + (cap(p[k]) ? '  ·  ' + cap(p[k]) : '')) : '';
+    var t = mThumbs.querySelectorAll('.jd-thumb');
+    for (var j = 0; j < t.length; j++) t[j].classList.toggle('is-on', j === k);
+  }
+
+  function fill(i) {
+    var it = JD_LISTINGS[i];
+    if (!it) return false;
+    document.getElementById('jdMCat').textContent = (it.no ? '매물 ' + it.no + ' · ' : '') + it.cat;
+    document.getElementById('jdMTitle').textContent = it.title.replace(/\n/g, ' ');
+    var mp = document.getElementById('jdMPrice');
+    mp.textContent = it.price || '';
+    mp.style.display = it.price ? '' : 'none';
+    var rows = '';
+    (it.info || []).forEach(function (r) { rows += '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; });
+    document.getElementById('jdMInfo').innerHTML = rows;
+    document.getElementById('jdMDesc').innerHTML = hl(it.lead || it.desc || '', it.hl);
+    document.getElementById('jdMSms').setAttribute('href', 'sms:010-8928-2533?body=' + encodeURIComponent('[매물 문의] ' + (it.no ? '매물 ' + it.no + ' ' : '') + it.title.replace(/\n/g, ' ')));
+    var map = document.getElementById('jdMMap');
+    map.style.display = it.map ? '' : 'none';
+    if (it.map) map.setAttribute('href', 'https://map.kakao.com/?q=' + encodeURIComponent(it.map));
+    var rv = document.getElementById('jdMRv');
+    rv.style.display = it.roadview ? '' : 'none';
+    if (it.roadview) rv.setAttribute('href', it.roadview);
+    var p = shown(it), th = '';
+    if (p.length > 1) p.forEach(function (ph, k) { th += '<button type="button" class="jd-thumb" data-k="' + k + '" aria-label="사진 ' + (k + 1) + ' ' + esc(cap(ph)) + '">' + (src(ph) ? '<img src="' + esc(src(ph)) + '" alt="">' : '') + '</button>'; });
+    mThumbs.innerHTML = th;
+    mThumbs.onclick = function (e) { var b = e.target.closest('[data-k]'); if (b) showPhoto(it, +b.getAttribute('data-k')); };
+    showPhoto(it, 0);
+    return true;
+  }
+
+  function setOpen(open) { modal.classList.toggle('is-open', open); document.documentElement.style.overflow = open ? 'hidden' : ''; }
+  function ours(st) { return !!(st && st.jdItem != null); }
+
+  function openItem(i) {
+    if (!fill(i)) return;
+    setOpen(true);
+    modal.scrollTop = 0;
+    try { if (ours(history.state)) history.replaceState({ jdItem: i }, ''); else history.pushState({ jdItem: i }, ''); } catch (e) {}
+  }
+  function closeItem() { if (ours(history.state)) history.back(); else setOpen(false); }
+
+  grid.addEventListener('click', function (e) {
+    var c = e.target.closest('.jd-card');
+    if (c) openItem(+c.getAttribute('data-i'));
+  });
+  document.getElementById('jdMClose').addEventListener('click', closeItem);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeItem(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeItem(); });
+  window.addEventListener('popstate', function (e) {
+    if (ours(e.state) && fill(e.state.jdItem)) setOpen(true); else setOpen(false);
+  });
+
+  /* ---- 대표 매물 (좌우 번갈아) ---- */
+  (function () {
+    var box = document.getElementById('jdFeat');
+    if (!box) return;
+    var h = '', n = 0;
+    JD_LISTINGS.forEach(function (it, i) {
+      if (!it.featured) return;
+      var ph = shown(it)[0];
+      var img = ph ? '<img src="' + esc(src(ph)) + '" alt="' + esc(it.title.replace(/\n/g, ' ')) + ' 위치 지도" loading="lazy">' : NOIMG;
+      h += '<div class="jd-feat-row' + (n % 2 ? ' is-rev' : '') + '">' +
+             '<div class="jd-feat-text">' +
+               '<p class="jd-feat-eyebrow">' + esc(it.eyebrow || it.cat) + '</p>' +
+               '<h3 class="jd-feat-title">' + (it.headline || esc(it.title)) + '</h3>' +   /* headline 은 <em> 강조를 쓰려고 그대로 넣음 (직접 쓰는 글만 넣기) */
+               (it.price ? '<p class="jd-feat-price">매매 ' + esc(it.price) + '</p>' : '') +
+               '<p class="jd-feat-lead">' + hl(it.lead || it.desc || '', it.hl) + '</p>' +
+               '<button type="button" class="jd-feat-btn" data-i="' + i + '">매물 자세히 보기 <span aria-hidden="true">→</span></button>' +
+               (it.roadview ? '<a class="jd-feat-rv" href="' + esc(it.roadview) + '" target="_blank" rel="noopener">📍 로드뷰로 보기</a>' : '') +
+             '</div>' +
+             '<button type="button" class="jd-feat-img" data-i="' + i + '" aria-label="' + esc(it.title.replace(/\n/g, ' ')) + ' 자세히 보기">' + img + '</button>' +   /* 12.10 지도 위 '매물 01' 표시 삭제 */
+           '</div>';
+      n++;
+    });
+    if (!n) { document.getElementById('jd-feat').style.display = 'none'; return; }
+    box.innerHTML = h;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]');
+      if (b) openItem(+b.getAttribute('data-i'));
+    });
+  })();
+
+  setCat('전체');
+  /* 12.09 '다른 매물'이 하나도 없으면 그 칸과 메뉴를 숨김 (매물을 추가하면 자동으로 다시 보임) */
+  if (!JD_LISTINGS.some(function (it) { return !it.featured; })) {
+    document.getElementById('jd-list').style.display = 'none';
+    var nl = document.querySelectorAll('.jd .jd-nav-list');
+    for (var q = 0; q < nl.length; q++) nl[q].style.display = 'none';
+  }
+  if (ours(history.state) && fill(history.state.jdItem)) setOpen(true);
+})();
+</script>
